@@ -7,8 +7,7 @@
 {
   imports =
     [ # Include the results of the hardware scan.
-      ./hardware-configuration.nix
-      inputs.home-manager.nixosModules.default
+      # ./hardware-configuration.nix
     ];
 
   # Bootloader.
@@ -16,8 +15,6 @@
   boot.loader.efi.canTouchEfiVariables = true;
 
   nix.settings.experimental-features = [ "nix-command" "flakes" ];
-
-  networking.hostName = "nixos"; # Define your hostname.
   # networking.wireless.enable = true;  # Enables wireless support via wpa_supplicant.
 
   # Configure network proxy if necessary
@@ -58,6 +55,8 @@
     layout = "fr";
     variant = "azerty";
   };
+
+  networking.hostName = "zephinux"; # Define your hostname.
 
   # Configure console keymap
   console.keyMap = "fr";
@@ -100,6 +99,7 @@ pkgs.keepassxc
 pkgs.lutris
 pkgs.steam
 pkgs.htop
+pkgs.nixfmt
     (blender.override { cudaSupport = true; }) # Added
     cudaPackages.cuda_cudart # Added
     cudaPackages.cudnn # Added
@@ -155,10 +155,5 @@ pkgs.vscode
   services.xserver.videoDrivers = [ "nvidia" ];
   hardware.nvidia.open = true;  # see the note above;
 
-  home-manager = {
-    extraSpecialArgs = { inherit inputs; };
-    users = {
-      "alephria" = import ./home.nix;
-    };
-  };
+
 }

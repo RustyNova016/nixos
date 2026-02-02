@@ -74,9 +74,9 @@
   # Let Home Manager install and manage itself.
   programs.home-manager.enable = true;
 
-    programs.git = {
-  enable = true;
-  userEmail = "rusty.nova.jsb@gmail.com";
-  userName = "RustyNova";
-};
+  programs.git = {
+    enable = true;
+    userName = "RustyNova";
+    userEmail = "rusty.nova.jsb@gmail.com";
+  };
 }
